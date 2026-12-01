@@ -1,9 +1,0 @@
-[Event "Bot Sandbox Match"]
-[Site "?"]
-[Date "2026.12.02"]
-[Round "?"]
-[White "DFS_Bot_v1"]
-[Black "DFS_Bot_v1"]
-[Result "1-0"]
-
-1. a3 c6 2. Nh3 Qa5 3. b4 Qb6 4. Ng5 h6 5. Nf3 Na6 6. Bb2 h5 7. Qc1 Qb5 8. e4 Qb6 9. Bd4 Nc5 10. bxc5 Qa5 11. Bc4 Qa4 12. Ne5 d5 13. Nc3 Qa5 14. exd5 b5 15. Nxc6 Qa6 16. Nxb5 Qb7 17. Nbxa7 Bg4 18. Bb3 Qa6 19. d3 f6 20. a4 h4 21. Be3 e5 22. d6 Bxd6 23. cxd6 Rxa7 24. Bxa7 Qxc6 25. d7+ Kxd7 26. Qb2 Qb7 27. Be6+ Kc6 28. Bd5+ Kxd5 29. Qxb7+ Kd6 30. Qxg7 Rh5 31. Qxg4 Rh8 32. Qc8 Ke7 33. Rb1 h3 34. Rb7+ Kd6 35. Bb8+ Kd5 36. Qc7 Ke6 37. Qc8+ Kd5 38. Rb5+ Kd4 39. gxh3 Rh6 40. Bc7 e4 41. Bb6# 1-0
