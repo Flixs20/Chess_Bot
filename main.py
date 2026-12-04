@@ -2,28 +2,46 @@ import chess
 import chess.pgn
 import datetime
 import bots
+import sys
+import match_tester
+import puzzle
+
+
+
+sys.stdout.reconfigure(encoding="utf-8")
 
 board = chess.Board()
 
 print("Please choose one\n" 
 "1. Robot v Robot\n" 
-"2. Robot v Human\n")
+"2. Robot v Human\n"
+"3. Match Test: Robot v Robot\n"
+"4. Puzzle Test\n")
 intial_setup = int(input("Your choice: "))
 
 if intial_setup == 1:
-    white_bot = bots.DFS_Bot_v1 #assign white bot
-    black_bot = bots.DFS_Bot_v1 #assign black bot
+    white_bot = bots.pruner_v2   #assign white bot
+    black_bot = bots.oddyseus_v1 #assign black bot
 
 elif intial_setup == 2:
     pick_side = input("Play as white or black? (w/b): ")
     if pick_side == "w":
         white_bot = bots.human_player
-        black_bot = bots.DFS_Bot_v1
-        orientation = chess.BLACK
-    else:
-        white_bot = bots.DFS_Bot_v1
-        black_bot = bots.human_player
+        black_bot = bots.oddyseus_v1
         orientation = chess.WHITE
+    else:
+        white_bot = bots.oddyseus_v1
+        black_bot = bots.human_player
+        orientation = chess.BLACK
+
+elif intial_setup == 3:
+    bot_a = bots.pruner_v3 
+    bot_b = bots.oddyseus_v1 
+    match_tester.run_match(bot_a, bot_b)
+elif intial_setup == 4:
+    bot = bots.oddyseus_v1
+    puzzle.run_puzzles(bot)
+
 
 
 
