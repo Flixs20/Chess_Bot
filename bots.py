@@ -4,8 +4,10 @@ from tables import PIECE_VALUES, ORDER_VALUES, INF, MATE_SCORE
 from evaluate import evaluate, material_score, move_order, positional_score
 from algorithm import DFS, alpha_beta, alpha_beta_v2
 import evaluate as ev
- 
+import chess.polyglot
+import os
 
+BOOK_PATH = os.path.join(os.path.dirname(__file__), "book.bin")
 
 def random_bot(board):
     moves = list(board.legal_moves)  # turn the legal moves into a list
@@ -261,7 +263,6 @@ def pruner_v3(board):
 
 
 # Will be the benchmark for now
-# Doubled pawns or connected rook penalty/bonus
 def oddyseus_v1(board):
     ev.nodes_checked = 0 
     scored_moves = []
@@ -319,8 +320,73 @@ def oddyseus_v1(board):
 
     return random.choice(best_moves)
 
-    
-    
+# Adds opening and move cache
+# TO-DO: ADD MOVE CACHE
+def oddyseus_v2(board):
+    ev.nodes_checked = 0 
+    if os.path.exists(BOOK_PATH):
+        with chess.polyglot.open_reader(BOOK_PATH) as reader:
+            entries = list(reader.find_all(board))
+            try:
+                entry = random.choice(entries)
+                print(f"[oddyseus_v2] Book move: {board.san(entry.move)}")
+                return entry.move
+            except IndexError:
+                pass
+    scored_moves = []
+    priority_moves =[]
+    alpha = -INF
+    beta = INF
+    depth = 3
+    pieces_left = len(board.piece_map())
+    # Multi stage phases, get stronger in endgame
+    if pieces_left > 14:
+        depth = 3
+    else:
+        depth = 5
+
+    moves = list(board.legal_moves) # Get all legal moves
+    # Make sure to map every move with a priority
+    for move in moves:
+        priority = move_order(board, move)
+        priority_moves.append((priority, move))
+
+    # Sort the list so the priority starts from highest to lowest
+    priority_moves.sort(key=lambda x: x[0], reverse=True)
+
+    highest = 0
+    best_moves = []
+    if board.turn == chess.WHITE:
+        side = 1
+        
+    else: 
+        side = -1
+        
+        
+    for priority, move in priority_moves:
+        board.push(move)
+        if board.is_checkmate():
+            board.pop()
+            return move
+        # odd ends in enemy turn
+        score = alpha_beta_v2(board, depth, alpha, beta) * side #Use the alpha_beta algorithm to search every possiblity 
+        board.pop()
+        scored_moves.append((score, move))
+
+        # Saves the first dive results so it wont get resent in the second move dive
+        if side == 1:
+            alpha = max(alpha, score - 1)
+        else:
+            beta = min(beta, -score + 1)
+
+    highest = max(i for i, y in scored_moves)
+
+    for i,y in scored_moves:
+        if i == highest:
+            best_moves.append(y)
+    print(f"[oddyseus_v2] Checked {ev.nodes_checked} positions")
+
+    return random.choice(best_moves)
 
     
 
